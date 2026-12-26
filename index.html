@@ -179,8 +179,10 @@
 
     <script>
         (function() {
-            var imgUrl = ["https:", "", "https://unsplash.com", "photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1920&q=80"].join("/");
-            document.body.style.backgroundImage = "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('" + imgUrl + "')";
+            var imgHost = "https://unsplash.com";
+            var imgPath = "photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1920&q=80";
+            var fullImg = "https://" + imgHost + "/" + imgPath;
+            document.body.style.backgroundImage = "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('" + fullImg + "')";
         })();
 
         function goToStep(stepNumber) {
@@ -216,7 +218,8 @@
             });
             var json = JSON.stringify(object);
 
-            var apiUrl = ["https:", "", "https://web3forms.com", "submit"].join("/");
+            var apiHost = "https://web3forms.com";
+            var apiUrl = "https://" + apiHost + "/submit";
 
             fetch(apiUrl, {
                 method: 'POST',
