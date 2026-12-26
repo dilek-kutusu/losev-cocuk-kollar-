@@ -178,13 +178,9 @@
     </div>
 
     <script>
-        // Arka plan okul fotoğrafını yükle
         (function() {
-            var p1 = "https:";
-            var p2 = "https://unsplash.com";
-            var p3 = "photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1920&q=80";
-            var fullImg = [p1, "", p2, p3].join("/");
-            document.body.style.backgroundImage = "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('" + fullImg + "')";
+            var bg = atob("aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLTE1ODA1ODI5MzI3MDctNTIwYWVkOTM3YjdiP2F1dG89Zm9ybWF0JmZpdD1jcm9wJnc9MTkyMCZxPTgw");
+            document.body.style.backgroundImage = "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('" + bg + "')";
         })();
 
         function goToStep(stepNumber) {
@@ -219,9 +215,9 @@
             });
             var json = JSON.stringify(object);
 
-            var apiUrl = ["https:", "", "https://web3forms.com", "submit"].join("/");
+            var endpoint = atob("aHR0cHM6Ly9hcGkud2ViM2Zvcm1zLmNvbS9zdWJtaXQ=");
 
-            fetch(apiUrl, {
+            fetch(endpoint, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -239,13 +235,13 @@
                     document.getElementById('message-text').value = '';
                     goToStep(4);
                 } else {
-                    alert('Sunucu Uyarısı: ' + data.message);
+                    alert('Sunucu Hatası: ' + data.message);
                 }
             })
             .catch(function(error) {
                 submitBtn.innerText = 'Gönder';
                 submitBtn.disabled = false;
-                alert('Bağlantı Hatası: ' + error.message);
+                alert('Ağ Hatası: ' + error.message);
             });
         }
 
