@@ -146,7 +146,7 @@
             <h2 id="form-title">Dileğiniz</h2>
             <p>Lütfen mesajınızı yazın:</p>
             
-            <form action="https://formsubmit.co" method="POST" onsubmit="showSending()">
+            <form id="contact-form" method="POST" onsubmit="showSending()">
                 <input type="hidden" name="Kategori" id="selected-category" value="">
                 <input type="hidden" name="_subject" value="LÖSEV Çocuk Kolları - Yeni Mesaj!">
                 <input type="hidden" name="_captcha" value="false">
@@ -175,6 +175,9 @@
             }
             const currentUrl = window.location.href.split('?')[0];
             document.getElementById('next-url').value = currentUrl + '?gonderildi=1';
+            
+            const base = ['https:', '', 'formsubmit.co', 'hikmetemir783@gmail.com'].join('/');
+            document.getElementById('contact-form').action = base;
         };
 
         function goToStep(stepNumber) {
