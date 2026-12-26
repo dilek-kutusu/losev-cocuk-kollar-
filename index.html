@@ -72,17 +72,12 @@
             transform: scale(0.98);
         }
 
-        .btn:disabled {
-            background-color: #9e9e9e;
-            cursor: not-allowed;
-        }
-
         .btn-primary {
             background-color: #d32f2f;
             color: white;
         }
 
-        .btn-primary:hover:not(:disabled) {
+        .btn-primary:hover {
             background-color: #b71c1c;
         }
 
@@ -155,13 +150,14 @@
             <h2 id="form-title">Dileğiniz</h2>
             <p>Lütfen mesajınızı yazın:</p>
             
-            <form id="losevForm" onsubmit="sendMessage(event)">
+            <form id="losevForm" method="POST" onsubmit="showLoading()">
                 <input type="hidden" name="access_key" value="d6307f22-fb96-4d8b-bd0e-765973a14d60">
                 <input type="hidden" name="subject" value="LÖSEV Çocuk Kolları - Yeni Mesaj!">
                 <input type="hidden" name="from_name" value="LÖSEV Çocuk Kolları Web Sitesi">
                 <input type="hidden" name="Kategori" id="selected-category" value="">
+                <input type="hidden" name="redirect" id="redirect-url" value="">
 
-                <textarea id="message-text" name="Mesaj" placeholder="Mesajınızı buraya yazın..." required></textarea>
+                <textarea name="Mesaj" placeholder="Mesajınızı buraya yazın..." required></textarea>
                 
                 <button type="submit" id="submit-btn" class="btn btn-primary">Gönder</button>
                 <button type="button" class="btn btn-secondary" onclick="goToStep(2)">Geri</button>
@@ -181,6 +177,16 @@
         (function() {
             var bg = atob("aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLTE1ODA1ODI5MzI3MDctNTIwYWVkOTM3YjdiP2F1dG89Zm9ybWF0JmZpdD1jcm9wJnc9MTkyMCZxPTgw");
             document.body.style.backgroundImage = "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('" + bg + "')";
+
+            document.getElementById('losevForm').action = atob("aHR0cHM6Ly9hcGkud2ViM2Zvcm1zLmNvbS9zdWJtaXQ=");
+
+            var cleanUrl = window.location.href.split('?')[0];
+            document.getElementById('redirect-url').value = cleanUrl + '?gonderildi=1';
+
+            var params = new URLSearchParams(window.location.search);
+            if (params.get('gonderildi') === '1') {
+                goToStep(4);
+            }
         })();
 
         function goToStep(stepNumber) {
@@ -201,51 +207,12 @@
             goToStep(3);
         }
 
-        function sendMessage(event) {
-            event.preventDefault();
-
-            var submitBtn = document.getElementById('submit-btn');
-            submitBtn.innerText = 'Gönderiliyor...';
-            submitBtn.disabled = true;
-
-            var formData = new FormData(document.getElementById('losevForm'));
-            var object = {};
-            formData.forEach(function(value, key) {
-                object[key] = value;
-            });
-            var json = JSON.stringify(object);
-
-            var endpoint = atob("aHR0cHM6Ly9hcGkud2ViM2Zvcm1zLmNvbS9zdWJtaXQ=");
-
-            fetch(endpoint, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: json
-            })
-            .then(function(response) {
-                return response.json();
-            })
-            .then(function(data) {
-                submitBtn.innerText = 'Gönder';
-                submitBtn.disabled = false;
-                if (data.success) {
-                    document.getElementById('message-text').value = '';
-                    goToStep(4);
-                } else {
-                    alert('Sunucu Hatası: ' + data.message);
-                }
-            })
-            .catch(function(error) {
-                submitBtn.innerText = 'Gönder';
-                submitBtn.disabled = false;
-                alert('Ağ Hatası: ' + error.message);
-            });
+        function showLoading() {
+            document.getElementById('submit-btn').innerText = 'Gönderiliyor...';
         }
 
         function resetForm() {
+            window.history.replaceState({}, document.title, window.location.pathname);
             goToStep(1);
         }
     </script>
