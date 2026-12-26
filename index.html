@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LÖSEV Çocuk Kolları</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), 
+                        url('https://unsplash.com') no-repeat center center/cover;
+            background-color: #2c3e50;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            color: #333;
+            padding: 40px 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 480px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            color: #d32f2f;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            color: #222;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            margin-bottom: 25px;
+            font-size: 16px;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background-color: #d32f2f;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #b71c1c;
+        }
+
+        .btn-option {
+            background-color: #f57c00;
+            color: white;
+        }
+
+        .btn-option:hover {
+            background-color: #e65100;
+        }
+
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+
+        .btn-secondary:hover {
+            background-color: #bdbdbd;
+        }
+
+        textarea {
+            width: 100%;
+            height: 140px;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            font-size: 15px;
+            resize: none;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        textarea:focus {
+            border-color: #d32f2f;
+        }
+
+        .success-icon {
+            font-size: 54px;
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="step-1">
+            <h1>LÖSEV Çocuk Kolları</h1>
+            <p>Hoş geldiniz! Görüş ve önerilerinizi bizimle paylaşmak için devam edin.</p>
+            <button class="btn btn-primary" onclick="goToStep(2)">Devam Et</button>
+        </div>
+
+        <div id="step-2" class="hidden">
+            <h2>Ne paylaşmak istersiniz?</h2>
+            <p>Bir seçenek belirtin:</p>
+            <button class="btn btn-option" onclick="selectTopic('Dilek')">Dilek</button>
+            <button class="btn btn-option" onclick="selectTopic('Sorun Bildirimi')">Sorun Bildirimi</button>
+            <button class="btn btn-secondary" onclick="goToStep(1)">Geri</button>
+        </div>
+
+        <div id="step-3" class="hidden">
+            <h2 id="form-title">Dileğiniz</h2>
+            <p>Lütfen mesajınızı yazın:</p>
+            
+            <form action="https://formsubmit.co" method="POST" onsubmit="showSending()">
+                <input type="hidden" name="Kategori" id="selected-category" value="">
+                <input type="hidden" name="_subject" value="LÖSEV Çocuk Kolları - Yeni Mesaj!">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_next" id="next-url" value="">
+
+                <textarea name="Mesaj" placeholder="Mesajınızı buraya yazın..." required></textarea>
+                
+                <button type="submit" id="submit-btn" class="btn btn-primary">Gönder</button>
+                <button type="button" class="btn btn-secondary" onclick="goToStep(2)">Geri</button>
+            </form>
+        </div>
+
+        <div id="step-4" class="hidden">
+            <div class="success-icon">✔</div>
+            <h2 style="color: #2e7d32;">Mesajınız Gönderildi!</h2>
+            <p>Paylaşımınız için teşekkür ederiz. Mesajınız başarıyla iletildi.</p>
+            <button class="btn btn-primary" onclick="resetForm()">Ana Sayfaya Dön</button>
+        </div>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('gonderildi') === '1') {
+                goToStep(4);
+            }
+            const currentUrl = window.location.href.split('?')[0];
+            document.getElementById('next-url').value = currentUrl + '?gonderildi=1';
+        };
+
+        function goToStep(stepNumber) {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-4').classList.add('hidden');
+
+            document.getElementById('step-' + stepNumber).classList.remove('hidden');
+        }
+
+        function selectTopic(topic) {
+            if (topic === 'Dilek') {
+                document.getElementById('form-title').innerText = 'Dileğiniz';
+            } else {
+                document.getElementById('form-title').innerText = 'Sorun Bildiriminiz';
+            }
+
+            document.getElementById('selected-category').value = topic;
+            goToStep(3);
+        }
+
+        function showSending() {
+            const btn = document.getElementById('submit-btn');
+            btn.innerText = 'Gönderiliyor...';
+            btn.disabled = true;
+        }
+
+        function resetForm() {
+            window.history.replaceState({}, document.title, window.location.pathname);
+            const btn = document.getElementById('submit-btn');
+            btn.innerText = 'Gönder';
+            btn.disabled = false;
+            goToStep(1);
+        }
+    </script>
+
+</body>
+</html>
