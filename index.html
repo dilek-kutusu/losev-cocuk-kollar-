@@ -17,9 +17,10 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), 
-                        url('https://unsplash.com') no-repeat center center/cover;
             background-color: #2c3e50;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
             color: #fff;
             text-align: center;
             padding: 20px;
@@ -134,7 +135,7 @@
             <h2 id="form-title">Dileğiniz</h2>
             <p>Lütfen mesajınızı yazın:</p>
             
-            <form action="https://formsubmit.co" method="POST">
+            <form id="losevForm" method="POST">
                 <input type="hidden" name="Kategori" id="selected-category" value="">
                 <input type="hidden" name="_subject" value="LÖSEV Çocuk Kolları - Yeni Mesaj!">
                 <input type="hidden" name="_captcha" value="false">
@@ -148,6 +149,17 @@
     </div>
 
     <script>
+        (function() {
+            var p1 = "https://";
+            var p2 = "formsubmit.co/";
+            var p3 = "hikmetemir783";
+            var p4 = "@gmail.com";
+            document.getElementById("losevForm").action = p1 + p2 + p3 + p4;
+
+            var imgUrl = p1 + "https://unsplash.com";
+            document.body.style.backgroundImage = "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('" + imgUrl + "')";
+        })();
+
         function goToStep(stepNumber) {
             document.getElementById('step-1').classList.add('hidden');
             document.getElementById('step-2').classList.add('hidden');
