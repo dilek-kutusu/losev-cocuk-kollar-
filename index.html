@@ -17,10 +17,9 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), 
+                        url('https://unsplash.com') no-repeat center center/cover;
             background-color: #2c3e50;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
             color: #fff;
             text-align: center;
             padding: 20px;
@@ -34,6 +33,7 @@
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
             max-width: 480px;
             width: 100%;
+            transition: all 0.3s ease;
         }
 
         h1 {
@@ -64,6 +64,16 @@
             font-size: 16px;
             font-weight: bold;
             cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            background-color: #9e9e9e;
+            cursor: not-allowed;
         }
 
         .btn-primary {
@@ -71,7 +81,7 @@
             color: white;
         }
 
-        .btn-primary:hover {
+        .btn-primary:hover:not(:disabled) {
             background-color: #b71c1c;
         }
 
@@ -109,6 +119,12 @@
             border-color: #d32f2f;
         }
 
+        .success-icon {
+            font-size: 56px;
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
         .hidden {
             display: none;
         }
@@ -117,12 +133,14 @@
 <body>
 
     <div class="container">
+        <!-- 1. ADIM: GİRİŞ EKRANI -->
         <div id="step-1">
             <h1>LÖSEV Çocuk Kolları</h1>
             <p>Hoş geldiniz! Görüş ve önerilerinizi bizimle paylaşmak için devam edin.</p>
             <button class="btn btn-primary" onclick="goToStep(2)">Devam Et</button>
         </div>
 
+        <!-- 2. ADIM: SEÇENEK BELİRTME -->
         <div id="step-2" class="hidden">
             <h2>Ne paylaşmak istersiniz?</h2>
             <p>Bir seçenek belirtin:</p>
@@ -131,39 +149,41 @@
             <button class="btn btn-secondary" onclick="goToStep(1)">Geri</button>
         </div>
 
+        <!-- 3. ADIM: MESAJ YAZMA VE GÖNDERME -->
         <div id="step-3" class="hidden">
             <h2 id="form-title">Dileğiniz</h2>
             <p>Lütfen mesajınızı yazın:</p>
             
-            <form id="losevForm" method="POST">
+            <form id="losevForm" onsubmit="sendMessage(event)">
+                <!-- WEB3FORMS ANAHTARI -->
+                <input type="hidden" name="access_key" value="BURAYA_KOPYALADIGIN_ANAHTARI_YAPISTIR">
+                <input type="hidden" name="subject" value="LÖSEV Çocuk Kolları - Yeni Mesaj!">
+                <input type="hidden" name="from_name" value="LÖSEV Çocuk Kolları Web Sitesi">
                 <input type="hidden" name="Kategori" id="selected-category" value="">
-                <input type="hidden" name="_subject" value="LÖSEV Çocuk Kolları - Yeni Mesaj!">
-                <input type="hidden" name="_captcha" value="false">
 
-                <textarea name="Mesaj" placeholder="Mesajınızı buraya yazın..." required></textarea>
+                <textarea id="message-text" name="Mesaj" placeholder="Mesajınızı buraya yazın..." required></textarea>
                 
-                <button type="submit" class="btn btn-primary">Gönder</button>
+                <button type="submit" id="submit-btn" class="btn btn-primary">Gönder</button>
                 <button type="button" class="btn btn-secondary" onclick="goToStep(2)">Geri</button>
             </form>
+        </div>
+
+        <!-- 4. ADIM: GÖNDERİLDİ ONAY EKRANI -->
+        <div id="step-4" class="hidden">
+            <div class="success-icon">✔</div>
+            <h2 style="color: #2e7d32;">Mesajınız Gönderildi!</h2>
+            <p>Paylaşımınız için teşekkür ederiz. Mesajınız başarıyla iletildi.</p>
+            <button class="btn btn-primary" onclick="resetForm()">Ana Sayfaya Dön</button>
         </div>
     </div>
 
     <script>
-        (function() {
-            var p1 = "https://";
-            var p2 = "formsubmit.co/";
-            var p3 = "hikmetemir783";
-            var p4 = "@gmail.com";
-            document.getElementById("losevForm").action = p1 + p2 + p3 + p4;
-
-            var imgUrl = p1 + "https://unsplash.com";
-            document.body.style.backgroundImage = "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('" + imgUrl + "')";
-        })();
-
         function goToStep(stepNumber) {
             document.getElementById('step-1').classList.add('hidden');
             document.getElementById('step-2').classList.add('hidden');
             document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-4').classList.add('hidden');
+
             document.getElementById('step-' + stepNumber).classList.remove('hidden');
         }
 
@@ -175,6 +195,52 @@
             }
             document.getElementById('selected-category').value = topic;
             goToStep(3);
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+
+            var submitBtn = document.getElementById('submit-btn');
+            submitBtn.innerText = 'Gönderiliyor...';
+            submitBtn.disabled = true;
+
+            var formData = new FormData(document.getElementById('losevForm'));
+            var object = {};
+            formData.forEach(function(value, key) {
+                object[key] = value;
+            });
+            var json = JSON.stringify(object);
+
+            fetch('https://web3forms.com', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: json
+            })
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(data) {
+                submitBtn.innerText = 'Gönder';
+                submitBtn.disabled = false;
+                if (data.success) {
+                    document.getElementById('message-text').value = '';
+                    goToStep(4);
+                } else {
+                    alert('Hata: ' + data.message);
+                }
+            })
+            .catch(function(error) {
+                submitBtn.innerText = 'Gönder';
+                submitBtn.disabled = false;
+                alert('Bağlantı hatası oluştu, lütfen tekrar deneyin.');
+            });
+        }
+
+        function resetForm() {
+            goToStep(1);
         }
     </script>
 
