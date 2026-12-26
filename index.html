@@ -114,12 +114,6 @@
             border-color: #d32f2f;
         }
 
-        .success-icon {
-            font-size: 54px;
-            color: #2e7d32;
-            margin-bottom: 15px;
-        }
-
         .hidden {
             display: none;
         }
@@ -146,42 +140,24 @@
             <h2 id="form-title">Dileğiniz</h2>
             <p>Lütfen mesajınızı yazın:</p>
             
-            <form action="https://formsubmit.co" method="POST" onsubmit="showSending()">
+            <form action="https://formsubmit.co" method="POST">
                 <input type="hidden" name="Kategori" id="selected-category" value="">
                 <input type="hidden" name="_subject" value="LÖSEV Çocuk Kolları - Yeni Mesaj!">
                 <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_next" id="next-url" value="">
 
                 <textarea name="Mesaj" placeholder="Mesajınızı buraya yazın..." required></textarea>
                 
-                <button type="submit" id="submit-btn" class="btn btn-primary">Gönder</button>
+                <button type="submit" class="btn btn-primary">Gönder</button>
                 <button type="button" class="btn btn-secondary" onclick="goToStep(2)">Geri</button>
             </form>
-        </div>
-
-        <div id="step-4" class="hidden">
-            <div class="success-icon">✔</div>
-            <h2 style="color: #2e7d32;">Mesajınız Gönderildi!</h2>
-            <p>Paylaşımınız için teşekkür ederiz. Mesajınız başarıyla iletildi.</p>
-            <button class="btn btn-primary" onclick="resetForm()">Ana Sayfaya Dön</button>
         </div>
     </div>
 
     <script>
-        window.onload = function() {
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get('gonderildi') === '1') {
-                goToStep(4);
-            }
-            const currentUrl = window.location.href.split('?')[0];
-            document.getElementById('next-url').value = currentUrl + '?gonderildi=1';
-        };
-
         function goToStep(stepNumber) {
             document.getElementById('step-1').classList.add('hidden');
             document.getElementById('step-2').classList.add('hidden');
             document.getElementById('step-3').classList.add('hidden');
-            document.getElementById('step-4').classList.add('hidden');
 
             document.getElementById('step-' + stepNumber).classList.remove('hidden');
         }
@@ -195,18 +171,6 @@
 
             document.getElementById('selected-category').value = topic;
             goToStep(3);
-        }
-
-        function showSending() {
-            const btn = document.getElementById('submit-btn');
-            btn.innerText = 'Gönderiliyor...';
-        }
-
-        function resetForm() {
-            window.history.replaceState({}, document.title, window.location.pathname);
-            const btn = document.getElementById('submit-btn');
-            btn.innerText = 'Gönder';
-            goToStep(1);
         }
     </script>
 
