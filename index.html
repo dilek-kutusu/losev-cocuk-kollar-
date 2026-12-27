@@ -17,28 +17,27 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #2c3e50;
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+            background: linear-gradient(rgba(10, 20, 60, 0.35), rgba(10, 20, 60, 0.35)), 
+                        url('logo.png') no-repeat center center/cover;
+            background-color: #0b1972;
             color: #fff;
             text-align: center;
             padding: 20px;
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.94);
             color: #333;
             padding: 40px 30px;
             border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
             max-width: 480px;
             width: 100%;
             transition: all 0.3s ease;
         }
 
         h1 {
-            color: #d32f2f;
+            color: #0b1972;
             font-size: 28px;
             margin-bottom: 15px;
         }
@@ -73,12 +72,12 @@
         }
 
         .btn-primary {
-            background-color: #d32f2f;
+            background-color: #0b1972;
             color: white;
         }
 
         .btn-primary:hover {
-            background-color: #b71c1c;
+            background-color: #16299e;
         }
 
         .btn-option {
@@ -112,7 +111,7 @@
         }
 
         textarea:focus {
-            border-color: #d32f2f;
+            border-color: #0b1972;
         }
 
         .success-icon {
@@ -175,9 +174,6 @@
 
     <script>
         (function() {
-            var bg = atob("aHR0cHM6Ly9pbWFnZXMudW5zcGxhc2guY29tL3Bob3RvLTE1ODA1ODI5MzI3MDctNTIwYWVkOTM3YjdiP2F1dG89Zm9ybWF0JmZpdD1jcm9wJnc9MTkyMCZxPTgw");
-            document.body.style.backgroundImage = "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('" + bg + "')";
-
             document.getElementById('losevForm').action = atob("aHR0cHM6Ly9hcGkud2ViM2Zvcm1zLmNvbS9zdWJtaXQ=");
 
             var cleanUrl = window.location.href.split('?')[0];
